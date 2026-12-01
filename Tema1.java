@@ -81,8 +81,8 @@ T1E06
    //con 600: 600 minutos son 10 horas y 0 min
 
 T1E07
-public class T1E07 {
-    public static void main (String[] args) {
+    public class T1E07 {
+      public static void main (String[] args) {
         int a = 7;
         int b = 5;
         double random = Math.random();
@@ -92,10 +92,33 @@ public class T1E07 {
         /* a) La variable que cambia es el print de random.
            b) El primer print si que sería determinista, mientras que el segundo no.
            c) Incumple la característica del determinismo, ya que con mismos datos de
-            entrada imprime distintos resultados.
-        */
+            entrada imprime distintos resultados.*/
 
     }
 }
 
 T1E08
+    public class T1E08 {
+      public static void main(String[] args) {
+        long n = 100_000_000L;
+
+        long inicio = System.nanoTime(); //pulsar crono
+        long suma = 0;
+        for (long i = 1; i <= n; i++) {
+            suma += i;
+        }
+        long tiempo1 = System.nanoTime() - inicio; //parar crono: hora actual - inicio
+        System.out.println("Bucle: " + suma + " en " + (tiempo1/1_000_000.0) + " ms.");
+
+        long inicio2 = System.nanoTime();
+        long suma2 = n*(n+1)/2;
+        long tiempo2 = System.nanoTime() - inicio2;
+        System.out.println("Fórmula: " + suma2 + " en " + (tiempo2/1_000_000.0) + " ms.");
+          /*Ambas soluciones son eficaces, porque obtienen el mismo resultado correto, pero la fórmula de Gauss es mucho más eficiente:
+          - El bucle hace una suma por cada número, 100 millones de operaciones.
+          - Mientras que la fórmula hace siempre 3 operaciones (suma, multiplicación y división).*/
+          
+    }
+}
+   
+T1E09
