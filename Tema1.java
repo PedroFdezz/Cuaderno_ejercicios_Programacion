@@ -122,3 +122,31 @@ T1E08
 }
    
 T1E09
+    public class T1E09 {
+    public static void main(String[] args) {
+
+        for (int n = 10; n <= 1000; n*=10) {
+
+            long operacionesA = 0;
+            for (int m= 0; m<n; m++) {
+                operacionesA++;
+
+            }
+            long operacionesB = 0;
+            for(int m = 0; m<n; m++) {
+                for(int k= 0; k<n; k++) {
+                    operacionesB++;
+                }
+            }
+            System.out.println("n = " + n+ "  -> A: " + operacionesA + " operaciones" + "  | B: " + operacionesB + " operaciones");
+        }
+    }
+}
+            /*  1. Cuando n se multiplica por 10, A se multiplica por 10 y B por 100,
+                2. Con n = 1000, B hace 1000 veces más operaciones que A.
+                3. A es O(n): hace tantas operaciones como vale n (crece igual que n).
+                   B es O(n²): por cada una de las n vueltas del bucle de fuera, el de dentro
+                   da otras n, así que hace n * n operaciones.
+                */
+
+
